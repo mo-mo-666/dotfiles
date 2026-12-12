@@ -27,7 +27,6 @@ set_fish()
         'jethrokuan/z'
         'oh-my-fish/theme-bobthefish'
         'sentriz/fish-pipenv'
-        'daenney/pyenv'
     )
     fish -C "fisher install ${fisher_installes[@]}"
 }
