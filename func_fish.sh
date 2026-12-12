@@ -25,7 +25,6 @@ set_fish()
     local fisher_installes=(
         'edc/bass'
         'jethrokuan/z'
-        'jorgebucaran/fish-bax'
         'oh-my-fish/theme-bobthefish'
         'sentriz/fish-pipenv'
         'daenney/pyenv'
