@@ -9,7 +9,7 @@ set_fish()
         echo "'fish' is already installed."
     else
         if [ "$INSTALL_MODE" = "$install_apt" ] ; then
-            sudo apt-add-repository 'ppa:fish-shell/release-3'
+            sudo apt-add-repository 'ppa:fish-shell/release-4'
             sudo apt-get update
             sudo apt-get install -y 'fish'
         else
