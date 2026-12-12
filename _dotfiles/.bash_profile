@@ -49,7 +49,6 @@ fi
 # Pipenv
 if type "pipenv" > /dev/null 2>&1; then
     export PIPENV_VENV_IN_PROJECT=true
-    eval "$(_PIPENV_COMPLETE=bash_source pipenv)"
 fi
 
 # set PATH so it includes user's private bin if it exists
@@ -61,22 +60,6 @@ if [ -d "$HOME/.local/bin" ] ; then
     export PATH="$HOME/.local/bin:$PATH"
 fi
 
-
-# ssh-agent for github devcontainer
-# https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials
-if [ -z "$SSH_AUTH_SOCK" ]; then
-   # Check for a currently running instance of the agent
-   RUNNING_AGENT="`ps -ax | grep 'ssh-agent -s' | grep -v grep | wc -l | tr -d '[:space:]'`"
-   if [ "$RUNNING_AGENT" = "0" ]; then
-        # Launch a new instance of the agent
-        ssh-agent -s &> $HOME/.ssh/ssh-agent
-   fi
-   eval `cat $HOME/.ssh/ssh-agent` > /dev/null
-   ssh-add $HOME/.ssh/id_rsa 2> /dev/null
-#    ssh-add $HOME/.ssh/id_ed25519 2> /dev/null
-fi
-# /usr/bin/keychain -q --nogui $HOME/.ssh/id_rsa
-# source $HOME/.keychain/$(hostname)-sh
 
 # if running bash
 if [ -n "$BASH_VERSION" ]; then
