@@ -83,14 +83,28 @@ Git の管理外になる。
 
 
 ```bash
-sudo sed -i.bak -r 's@http://(jp\.)?archive\.ubuntu\.com/ubuntu/?@https://ftp.udx.icscoe.jp/Linux/ubuntu/@g' /etc/apt/sources.list.d/ubuntu.sources
+sudo sed -i.bak -E \
+  '/^URIs:/ {
+    N; /Suites:.*-security/! {
+      s@http://(jp\.)?archive\.ubuntu\.com/ubuntu/?@http://ftp.udx.icscoe.jp/Linux/ubuntu/@;
+      s@http://(jp\.)?ports\.ubuntu\.com/ubuntu-ports/?@http://ftp.udx.icscoe.jp/Linux/ubuntu-ports/@;
+    }
+  }' \
+  /etc/apt/sources.list.d/ubuntu.sources
 ./install.sh linux_normal
 ```
 
 - Linux or WSL (Ubuntu) + Linuxbrew のとき
 
 ```bash
-sudo sed -i.bak -r 's@http://(jp\.)?archive\.ubuntu\.com/ubuntu/?@https://ftp.udx.icscoe.jp/Linux/ubuntu/@g' /etc/apt/sources.list.d/ubuntu.sources
+sudo sed -i.bak -E \
+  '/^URIs:/ {
+    N; /Suites:.*-security/! {
+      s@http://(jp\.)?archive\.ubuntu\.com/ubuntu/?@http://ftp.udx.icscoe.jp/Linux/ubuntu/@;
+      s@http://(jp\.)?ports\.ubuntu\.com/ubuntu-ports/?@http://ftp.udx.icscoe.jp/Linux/ubuntu-ports/@;
+    }
+  }' \
+  /etc/apt/sources.list.d/ubuntu.sources
 ./install.sh linuxbrew
 ```
 
