@@ -86,7 +86,6 @@ fi
 
 ### Python
 set_pyenv
-set_pipenv
 # set_poetry
 
 ### fish

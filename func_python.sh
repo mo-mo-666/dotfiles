@@ -18,30 +18,19 @@ set_pyenv()
     export PATH="$PYENV_ROOT/bin:$PATH"
     eval "$(pyenv init --path)"
     eval "$(pyenv init -)"
-    pyenv install -s '3.13.5'
-    pyenv global '3.13.5'
+    pyenv install -s '3.15.3'
+    pyenv global '3.15.3'
     eval "$(pyenv init -)"
     pip install --upgrade 'pip'
     local pip_installs=(
         'autopep8'
         'black'
         'pylint'
+        'pipenv'
     )
     pip install --upgrade ${pip_installs[@]}
 }
 
-set_pipenv()
-{
-    if type "pipenv" > /dev/null 2>&1; then
-        echo "'pipenv' is already installed."
-    else
-        if [ "$INSTALL_MODE" = "$install_apt" ] ; then
-            sudo apt-get install -y 'pipenv'
-        else
-            brew install 'pipenv'
-        fi
-    fi
-}
 
 set_poetry()
 {
