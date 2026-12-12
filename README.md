@@ -131,6 +131,6 @@ winget export <出力ファイル名>
 ```bash
 alias linuxupdate='sudo apt update && sudo apt upgrade -y'
 alias brewupdate='brew update && brew upgrade && brew cleanup'
-alias pyenvupdate='cd ~/.pyenv/plugins/python-build/../.. && git pull && cd -'
+alias pyenvupdate='cd ~/.pyenv/ && git pull && cd -'
 ```
 ※ pyenvだけはGitHubから直接pullしてこなければならない
