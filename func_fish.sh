@@ -28,5 +28,5 @@ set_fish()
         'oh-my-fish/theme-bobthefish'
         'sentriz/fish-pipenv'
     )
-    fish -C "fisher install ${fisher_installes[@]}"
+    fish -c "fisher install ${fisher_installes[*]}"
 }
