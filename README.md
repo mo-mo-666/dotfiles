@@ -78,7 +78,7 @@ Git の管理外になる。
 ※ Ubuntuのダウンロードサイトをミラーサーバーに変更する設定を最初にかいている(Ubuntu24.04以降で有効)
 
 参考:
-- [Ubuntuの日本国内向けapt mirror設定2024](https://zenn.dev/ciffelia/articles/c394962a8f188a)
+- [Ubuntuの日本国内向けapt mirror設定2026](https://zenn.dev/ciffelia/articles/c394962a8f188a)
 - [sudo apt update ができない](https://qiita.com/tianshanminato965/items/04f40bb5c4b1f7397a2e)
 
 
@@ -115,9 +115,9 @@ sudo sed -i.bak -E \
 基本的に単独実行は想定していないので実行しないこと。
 
 ## Windows について
-Windows は `winget` を用いてインストールを行う。
+Windows は `winget` を用いてインストールを行う。管理者権限のあるターミナルにおいて，
 ```powershell
-winget import winget-private.json
+winget import winget-essential.json --disable-interactivity --accept-source-agreements --accept-package-agreements
 ```
 
 
